@@ -12,6 +12,7 @@ func TestMake(t *testing.T) {
 		{"digits", "Release 2 notes", "release-2-notes"},
 		{"repeated separators", "a---b__c", "a-b-c"},
 		{"accented letters", "Café Crème", "café-crème"},
+		{"tabs and newlines", "Tabs\tand\nnewlines", "tabs-and-newlines"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
