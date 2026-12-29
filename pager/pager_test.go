@@ -30,3 +30,20 @@ func TestPageSize(t *testing.T) {
 		t.Errorf("PageSize() = %d, want 20", got)
 	}
 }
+
+func TestCount(t *testing.T) {
+	tests := []struct {
+		name        string
+		total, size int
+		want        int
+	}{
+		{"zero items", 0, 10, 0},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := Count(tt.total, tt.size); got != tt.want {
+				t.Errorf("Count(%d, %d) = %d, want %d", tt.total, tt.size, got, tt.want)
+			}
+		})
+	}
+}
