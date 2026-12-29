@@ -13,6 +13,7 @@ func TestMake(t *testing.T) {
 		{"repeated separators", "a---b__c", "a-b-c"},
 		{"accented letters", "Café Crème", "café-crème"},
 		{"tabs and newlines", "Tabs\tand\nnewlines", "tabs-and-newlines"},
+		{"trims surrounding spaces and collapses punctuation between words", "  Hello,   World!  ", "hello-world"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
